@@ -1,15 +1,14 @@
 def pattern_tracker(text: str) -> int:
-    counter = 0
-    i = 0
+    count = 0
 
-    for _ in text:
-        try:
-            if text[i].isdigit() and text[i + 1].isdigit():
-                if int(text[i]) == int(text[i + 1]) - 1:
-                    counter += 1
-        except IndexError:
-            pass
-        i += 1
-    return counter
+    for i in range(len(text) - 1):
+        if text[i].isdigit() and text[i + 1].isdigit():
+            if int(text[i + 1]) == int(text[i]) + 1:
+                count += 1
 
-print(pattern_tracker("112233"))
+    return count
+
+
+print(pattern_tracker("abc123def456"))
+print(pattern_tracker("a1b2c3d4e5f6g7h8i9j0"))
+print(pattern_tracker("no digits here"))

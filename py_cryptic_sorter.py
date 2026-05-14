@@ -1,10 +1,10 @@
 def cryptic_sorter(strings: list[str]) -> list[str]:
-    def count_vowels(word):
-        vowels = "aeiou"
-        return sum(1 for ch in word.lower() if ch in vowels)
+    vowels = "aeiou"
 
-    return sorted(strings, key=lambda word: (
-        len(word),
-        word.lower(),
-        count_vowels(word)
-    ))
+    def count_v(word: str) -> int:
+        return sum(1 for c in word.lower() if c in vowels)
+
+    return sorted(
+        strings,
+        key=lambda w: (len(w), w.lower(), count_v(w))
+    )

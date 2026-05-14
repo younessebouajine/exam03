@@ -1,13 +1,20 @@
-def bracket(s: str) -> bool:
-    string = "(){}[]"
-    new_string = ""
+def bracket_validator(s: str) -> bool:
+    bre = "()[]{}"
+    new = ""
+
     for n in s:
-        if n in string:
-            new_string += n
-        
-    while '{}' in new_string or '[]' in new_string or '()' in new_string:
-        new_string = new_string.replace('{}', "")
-        new_string = new_string.replace('[]', "")
-        new_string = new_string.replace('()', "")
-        
-    return  new_string == ""
+        if n in bre:
+            new += n
+
+    while "()" in new or "[]" in new or "{}" in new:
+        new = new.replace("()", "")
+        new = new.replace("{}", "")
+        new = new.replace("[]", "")
+
+    return new == ""
+
+
+print(bracket_validator("()[]{}"))
+print(bracket_validator("([{}])"))
+print(bracket_validator("(]"))
+print(bracket_validator("((()))"))
